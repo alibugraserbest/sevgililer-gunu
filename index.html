@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff5f8" />
+  <title>30.12.2022 ♡ Sadece İkimize Özel</title>
+
+  <!-- Romantik ve Türkçe karakter uyumlu fontlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <!-- Arka planda yumuşak süzülen kalpler / yapraklar -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+  <!-- Kutlama kalp/konfeti katmanı -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       1) GİRİŞ EKRANI (ŞİFRE: GG / AA / YYYY)
+  ========================================================== -->
+  <section id="lockScreen" class="lock-screen" aria-label="Giriş Ekranı">
+    <div class="lock-card">
+      <div class="lock-emblem" id="lockEmblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" class="lock-svg">
+          <defs>
+            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f48fb1" />
+              <stop offset="100%" stop-color="#c94b75" />
+            </linearGradient>
+          </defs>
+          <path
+            class="lock-shackle"
+            d="M22 28V20C22 14.5 26.5 10 32 10C37.5 10 42 14.5 42 20V28"
+            fill="none"
+            stroke="#d46a8e"
+            stroke-width="3.6"
+            stroke-linecap="round"
+          />
+          <path
+            class="lock-heart-body"
+            d="M32 54C32 54 14 42.5 14 30.5C14 24.7 18.5 20.5 23.8 20.5C27.2 20.5 30.1 22.3 32 25C33.9 22.3 36.8 20.5 40.2 20.5C45.5 20.5 50 24.7 50 30.5C50 42.5 32 54 32 54Z"
+            fill="url(#heartGrad)"
+          />
+          <circle cx="32" cy="34" r="3" fill="#fff7fa" />
+          <path d="M32 36.5V41" stroke="#fff7fa" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p class="eyebrow" id="loginEyebrow">Sadece İkimize Özel</p>
+      <h1 class="lock-title" id="loginTitle">Hoş Geldin Sevgilim</h1>
+      <p class="lock-subtitle" id="loginSubtitle">
+        Bu sayfayı açmak için hikayemizin başladığı günü yaz.
+      </p>
+
+      <form id="loginForm" class="date-form" autocomplete="off" novalidate>
+        <div class="date-inputs" id="dateInputsGroup">
+          <div class="date-field">
+            <label for="inputDay">GG</label>
+            <input
+              id="inputDay"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="2"
+              placeholder="GG"
+              aria-label="Gün"
+              required
+            />
+          </div>
+          <span class="date-sep" aria-hidden="true">.</span>
+          <div class="date-field">
+            <label for="inputMonth">AA</label>
+            <input
+              id="inputMonth"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="2"
+              placeholder="AA"
+              aria-label="Ay"
+              required
+            />
+          </div>
+          <span class="date-sep" aria-hidden="true">.</span>
+          <div class="date-field date-field--year">
+            <label for="inputYear">YYYY</label>
+            <input
+              id="inputYear"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="4"
+              placeholder="YYYY"
+              aria-label="Yıl"
+              required
+            />
+          </div>
+        </div>
+
+        <p id="loginFeedback" class="login-feedback" role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="unlockBtn" class="btn-primary btn-full">
+          <span id="loginBtnText">Kapıyı Aç</span>
+          <span class="btn-heart" aria-hidden="true">♡</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ANA İÇERİK (Şifre doğru girilince açılır)
+  ========================================================== -->
+  <main id="mainContent" class="main-content" hidden>
+    <!-- 2) KARŞILAMA & CANLI SAYAÇ -->
+    <header class="hero-section reveal">
+      <div class="container">
+        <div class="hero-card">
+          <span class="pill-badge" id="heroBadge">14 Şubat Sevgililer Günü</span>
+          <h1 class="hero-title" id="heroTitle">İyi ki Varsın, İyi ki Biz</h1>
+          <p class="hero-subtitle" id="heroSubtitle"></p>
+
+          <div class="divider-heart" aria-hidden="true">
+            <span></span><i>♡</i><span></span>
+          </div>
+
+          <div class="counter-box">
+            <p class="counter-label">
+              <span id="counterDateText">30 Aralık 2022</span>'den Beri
+            </p>
+            <h2 class="counter-heading" id="counterTitle">Birlikte Geçirdiğimiz Zaman</h2>
+
+            <div class="counter-grid" aria-live="off">
+              <div class="counter-item">
+                <span class="counter-value" id="cntYears">0</span>
+                <span class="counter-unit">Yıl</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="cntMonths">0</span>
+                <span class="counter-unit">Ay</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="cntDays">0</span>
+                <span class="counter-unit">Gün</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="cntHours">00</span>
+                <span class="counter-unit">Saat</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="cntMinutes">00</span>
+                <span class="counter-unit">Dakika</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="cntSeconds">00</span>
+                <span class="counter-unit">Saniye</span>
+              </div>
+            </div>
+
+            <div class="mini-stats">
+              <div class="stat-pill">
+                <strong id="statTotalDays">0</strong>
+                <span>Toplam Gün</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="statTotalHours">0</strong>
+                <span>Toplam Saat</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="statHeartbeats">0</strong>
+                <span>Senin İçin Kalp Atışı</span>
+              </div>
+              <div class="stat-pill stat-pill--accent">
+                <strong id="statInfinity">∞</strong>
+                <span id="statInfinityLabel">Sana Olan Sevgim</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#galeri" class="scroll-cue" aria-label="Anılara in">
+            <span>Anılarımıza geç</span>
+            <span class="scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3) 10 FOTOĞRAFLIK POLAROİD ANILAR -->
+    <section id="galeri" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="galleryEyebrow">Anı Köşemiz</p>
+          <h2 class="section-title" id="galleryTitle">En Güzel Anılarımız</h2>
+          <p class="section-subtitle" id="gallerySubtitle"></p>
+        </div>
+
+        <div id="polaroidGrid" class="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4) "SENİ NEDEN SEVİYORUM?" KAVANOZU -->
+    <section id="kavanoz" class="section reveal">
+      <div class="container">
+        <div class="jar-panel">
+          <div class="section-head">
+            <p class="eyebrow" id="jarEyebrow">Sevgi Kavanozu</p>
+            <h2 class="section-title" id="jarTitle">Seni Neden Seviyorum?</h2>
+            <p class="section-subtitle" id="jarSubtitle"></p>
+          </div>
+
+          <div class="jar-stage">
+            <button
+              type="button"
+              id="jarVisualBtn"
+              class="jar-visual-btn"
+              aria-label="Kavanozdan bir sebep çek"
+            >
+              <span class="jar-pop-hearts" id="jarPopHearts" aria-hidden="true"></span>
+              <svg viewBox="0 0 220 260" class="jar-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="jarGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                    <stop offset="25%" stop-color="#fff5f8" stop-opacity="0.65" />
+                    <stop offset="75%" stop-color="#ffe4ee" stop-opacity="0.58" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88" />
+                  </linearGradient>
+                  <linearGradient id="jarLid" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f7b2c9" />
+                    <stop offset="100%" stop-color="#dd7a9c" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Kavanoz kapağı -->
+                <rect x="64" y="18" width="92" height="22" rx="8" fill="url(#jarLid)" />
+                <rect x="72" y="40" width="76" height="10" rx="4" fill="#c95d82" opacity="0.7" />
+                <rect x="74" y="23" width="34" height="5" rx="2.5" fill="#ffffff" opacity="0.45" />
+
+                <!-- Kavanoz gövdesi -->
+                <path
+                  d="M72 50 H148 L156 68 C174 75 184 92 184 114 V216 C184 234 170 246 150 246 H70 C50 246 36 234 36 216 V114 C36 92 46 75 64 68 Z"
+                  fill="url(#jarGlass)"
+                  stroke="#e7a7bd"
+                  stroke-width="3"
+                />
+
+                <!-- Kavanoz içindeki renkli not kağıtları ve kalpler -->
+                <g class="jar-notes">
+                  <rect x="52" y="190" width="34" height="20" rx="5" transform="rotate(-14 69 200)" fill="#ffd1e1" stroke="#ee9db9" stroke-width="1.2" />
+                  <rect x="86" y="198" width="36" height="20" rx="5" transform="rotate(9 104 208)" fill="#fff0f5" stroke="#ee9db9" stroke-width="1.2" />
+                  <rect x="124" y="192" width="34" height="20" rx="5" transform="rotate(-10 141 202)" fill="#fbc2d7" stroke="#e48cab" stroke-width="1.2" />
+                  <rect x="58" y="164" width="34" height="19" rx="5" transform="rotate(16 75 173)" fill="#ffe3ed" stroke="#ec9cb8" stroke-width="1.2" />
+                  <rect x="98" y="168" width="35" height="19" rx="5" transform="rotate(-8 115 177)" fill="#f8b4cc" stroke="#de7f9f" stroke-width="1.2" />
+                  <rect x="132" y="166" width="32" height="19" rx="5" transform="rotate(14 148 175)" fill="#fff5f8" stroke="#ec9cb8" stroke-width="1.2" />
+                  <rect x="64" y="138" width="33" height="18" rx="5" transform="rotate(-12 80 147)" fill="#fbc7da" stroke="#e48eab" stroke-width="1.2" />
+                  <rect x="108" y="140" width="34" height="18" rx="5" transform="rotate(11 125 149)" fill="#ffe6ef" stroke="#ec9cb8" stroke-width="1.2" />
+                  <!-- Küçük kalpler -->
+                  <path d="M68 228 C68 228 59 222 59 216.5 C59 214 61 212 63.5 212 C65.3 212 67 213.2 68 214.8 C69 213.2 70.7 212 72.5 212 C75 212 77 214 77 216.5 C77 222 68 228 68 228Z" fill="#e56b93" />
+                  <path d="M116 232 C116 232 108 226.5 108 221.5 C108 219 109.8 217.5 112 217.5 C113.6 217.5 115.1 218.5 116 220 C116.9 218.5 118.4 217.5 120 217.5 C122.2 217.5 124 219 124 221.5 C124 226.5 116 232 116 232Z" fill="#f08eb0" />
+                  <path d="M154 224 C154 224 146 218.5 146 213.5 C146 211.2 147.8 209.5 150 209.5 C151.6 209.5 153.1 210.5 154 212 C154.9 210.5 156.4 209.5 158 209.5 C160.2 209.5 162 211.2 162 213.5 C162 218.5 154 224 154 224Z" fill="#d95883" />
+                  <path d="M92 128 C92 128 85 123 85 118.5 C85 116.5 86.5 115 88.5 115 C90 115 91.2 116 92 117.2 C92.8 116 94 115 95.5 115 C97.5 115 99 116.5 99 118.5 C99 123 92 128 92 128Z" fill="#ea779d" />
+                </g>
+
+                <!-- Kavanoz üstü kurdele -->
+                <path d="M67 56 Q110 64 153 56" fill="none" stroke="#d95f89" stroke-width="5" stroke-linecap="round" />
+                <path d="M110 59 C98 48 84 54 90 66 C95 72 106 66 110 60" fill="#e5729a" />
+                <path d="M110 59 C122 48 136 54 130 66 C125 72 114 66 110 60" fill="#e5729a" />
+                <circle cx="110" cy="60" r="4.5" fill="#c94b75" />
+
+                <!-- Kavanoz etiketi -->
+                <rect x="64" y="96" width="92" height="36" rx="10" fill="#ffffff" fill-opacity="0.92" stroke="#f0bfd0" stroke-width="1.6" />
+                <text x="110" y="119" text-anchor="middle" font-family="'Caveat', cursive" font-size="18" font-weight="700" fill="#b8486e">
+                  Sevgi Kavanozu
+                </text>
+
+                <!-- Cam parlama çizgileri -->
+                <path d="M52 110 V206" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+                <path d="M52 92 V98" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+              </svg>
+            </button>
+
+            <div class="reason-area">
+              <div class="reason-card" id="reasonCard">
+                <div class="reason-meta">
+                  <span class="reason-badge" id="reasonCounter">Hazır mısın?</span>
+                  <span class="reason-heart" aria-hidden="true">♡</span>
+                </div>
+                <p class="reason-text" id="reasonText">
+                  İlk sebebini çekmek için kavanoza dokun 💕
+                </p>
+              </div>
+
+              <button type="button" id="drawReasonBtn" class="btn-primary">
+                <span id="jarBtnText">Bir Sebep Çek</span>
+                <span aria-hidden="true">✨</span>
+              </button>
+              <p class="jar-cycle-note" id="jarCycleNote" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) EN SON: MÜHÜRLÜ AŞK MEKTUBU -->
+    <section id="mektup" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="letterEyebrow">Sana Özel Bir Not</p>
+          <h2 class="section-title" id="letterTitle">Kalbimin En Derininden...</h2>
+          <p class="section-subtitle" id="letterSubtitle"></p>
+        </div>
+
+        <div class="envelope-stage">
+          <!-- Kapalı Mühürlü Zarf -->
+          <div class="envelope-wrapper" id="envelopeWrapper">
+            <button
+              type="button"
+              id="envelopeTrigger"
+              class="envelope"
+              aria-expanded="false"
+              aria-controls="letterSheet"
+            >
+              <span class="envelope-back"></span>
+              <span class="envelope-letter-peek">
+                <span class="peek-line"></span>
+                <span class="peek-line peek-line--short"></span>
+              </span>
+              <span class="envelope-front-left"></span>
+              <span class="envelope-front-right"></span>
+              <span class="envelope-front-bottom"></span>
+              <span class="envelope-flap"></span>
+              <span class="wax-seal" aria-hidden="true">
+                <span class="wax-seal-heart">♥</span>
+              </span>
+              <span class="envelope-caption" id="envelopeHint">Açmak için dokun</span>
+            </button>
+          </div>
+
+          <!-- Açılan Mektup Kağıdı -->
+          <article id="letterSheet" class="letter-sheet" hidden>
+            <div class="letter-top-ornament" aria-hidden="true">♡</div>
+            <p class="letter-date" id="letterDateLabel">14 Şubat Sevgililer Günü</p>
+            <h3 class="letter-greeting" id="letterGreeting">Canım Sevgilim,</h3>
+            <div class="letter-body" id="letterBody"></div>
+            <div class="letter-signoff">
+              <p class="letter-closing" id="letterClosing">Sonsuza dek senin,</p>
+              <p class="letter-signature" id="letterSignature">Sevgilin ♡</p>
+            </div>
+            <button type="button" id="closeLetterBtn" class="btn-soft">
+              Zarfı Kapat 💌
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TATLI KAPANIŞ SORUSU (Opsiyonel - config.js'den açılıp kapatılabilir) -->
+    <section id="funSection" class="section section--compact reveal">
+      <div class="container">
+        <div class="fun-card" id="funCard">
+          <h3 class="fun-question" id="funQuestionText">
+            Nice Sevgililer Günlerine beraber miyiz?
+          </h3>
+          <div class="fun-actions" id="funActions">
+            <button type="button" id="funYesBtn" class="btn-primary">
+              Evet, Sonsuza Kadar 💕
+            </button>
+            <button type="button" id="funNoBtn" class="btn-ghost">
+              Hayır
+            </button>
+          </div>
+          <p class="fun-response" id="funResponse" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-text" id="footerText">30.12.2022 — Sonsuza Dek ♡</p>
+        <button type="button" id="relockBtn" class="footer-link">
+          Giriş ekranına dön
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fotoğraf Büyütme (Lightbox) Penceresi -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Fotoğraf görünümü">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Kapat">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
