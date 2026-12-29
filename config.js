@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
 
   // 2) KARŞILAMA VE CANLI SAYAÇ BÖLÜMÜ
   hero: {
-    badge: "14 Şubat Sevgililer Günü",
+    badge: "30 Aralık Sevgililik Yıldönümümüz",
     title: "İyi ki Varsın, İyi ki Biz",
     subtitle:
       "30 Aralık 2022'de başlayan hikayemizdeki her an, her gülüş ve her gün için iyi ki hayatımdasın.",
@@ -110,14 +110,14 @@ window.SITE_CONFIG = {
     title: "Kalbimin En Derininden...",
     subtitle: "Mektubu okumak için zarfın üzerindeki kalp mühürüne dokun 💌",
     envelopeHint: "Açmak için dokun",
-    dateLabel: "14 Şubat Sevgililer Günü",
+    dateLabel: "30 Aralık Sevgililik Yıldönümümüz",
     greeting: "Canım Sevgilim,",
     // Her tırnak içi bir paragraf olur. İstediğin kadar paragraf ekleyip silebilirsin.
     paragraphs: [
       "30 Aralık 2022'de hayatıma girdiğin günden beri her şey daha anlamlı, daha renkli ve çok daha güzel. Seninle geçen her gün bana ne kadar şanslı olduğumu tekrar tekrar hatırlatıyor.",
       "Bazen kelimeler içimdekileri anlatmaya yetmiyor ama bilmeni istiyorum ki; gülüşün, sesin, varlığın ve bana kattığın o tarifsiz huzur hayatımın en değerli parçası. İyi günde de zor günde de elini hiç bırakmadan hep yanında olmak istiyorum.",
       "Bu küçük siteyi sadece ikimize özel bir hatıra olsun diye hazırladım. Ne zaman özlersen ya da gülümsemek istersen açıp kavanozdan bir sebep çekebilir, anılarımıza bakabilirsin.",
-      "Sevgililer Günümüz kutlu olsun sevgilim. Birlikte yaşlanacağımız, kahkahalarımızın hiç eksilmeyeceği nice güzel yıllarımız olsun. Seni çok ama çok seviyorum.",
+      "Yıldönümümüz kutlu olsun sevgilim. Birlikte yaşlanacağımız, kahkahalarımızın hiç eksilmeyeceği nice güzel yıllarımız olsun. Seni çok ama çok seviyorum.",
     ],
     closing: "Sonsuza dek senin,",
     signature: "Sevgilin ♡",
