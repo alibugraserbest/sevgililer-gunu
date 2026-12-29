@@ -126,7 +126,7 @@ window.SITE_CONFIG = {
   // BONUS: Mektubun altındaki tatlı mini soru (İstemezsen enabled: false yapabilirsin)
   funQuestion: {
     enabled: true,
-    question: "Nice yıldönümüne beraber miyiz?",
+    question: "Nice yıldönümlerine beraber miyiz?",
     yesText: "Evet, Sonsuza Kadar 💕",
     noText: "Hayır",
     yesMessage: ":D İyi ki hayatımdasın, seni çok seviyorum ❤️",
